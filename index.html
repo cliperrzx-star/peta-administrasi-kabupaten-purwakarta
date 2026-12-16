@@ -4,196 +4,313 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Peta Administrasi Kabupaten Purwakarta</title>
+<title>Peta Tematik Kabupaten Purwakarta</title>
 
 <link rel="stylesheet"
 href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 
 <style>
-* {
-    box-sizing: border-box;
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#f1f5f9;
+ color:#1e293b;
 }
-
-body {
-    margin: 0;
-    font-family: Arial, sans-serif;
-    background: #f1f5f9;
+header{
+ background:#123b52;
+ color:white;
+ padding:17px 22px;
 }
-
-.header {
-    background: #123c55;
-    color: white;
-    padding: 18px 22px;
+header h2{margin:0;font-size:20px}
+header p{margin:6px 0 0;font-size:12px;color:#d4e4ee}
+.app{
+ display:flex;
+ height:calc(100vh - 75px);
 }
-
-.header h2 {
-    margin: 0 0 6px;
-    font-size: 21px;
+.sidebar{
+ width:310px;
+ min-width:310px;
+ background:white;
+ padding:15px;
+ overflow-y:auto;
+ border-right:1px solid #ddd;
+ z-index:500;
 }
-
-.header p {
-    margin: 0;
-    font-size: 13px;
-    color: #dceaf2;
+#map{
+ flex:1;
+ height:100%;
+ background:#e8edf0;
 }
-
-.container {
-    display: flex;
-    height: calc(100vh - 82px);
+.section{
+ margin-bottom:16px;
 }
-
-.sidebar {
-    width: 290px;
-    background: white;
-    padding: 18px;
-    overflow-y: auto;
-    box-shadow: 2px 0 8px #00000012;
-    z-index: 500;
+.section h3{
+ font-size:14px;
+ color:#123b52;
+ margin:0 0 10px;
 }
-
-.sidebar h3 {
-    margin-top: 0;
-    color: #123c55;
+.stats{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:8px;
 }
-
-.info {
-    background: #edf5f9;
-    padding: 12px;
-    border-radius: 8px;
-    margin-bottom: 18px;
-    font-size: 13px;
-    line-height: 1.6;
+.stat{
+ background:#edf5f9;
+ padding:11px;
+ border-radius:8px;
 }
-
-#legend {
-    display: flex;
-    flex-direction: column;
-    gap: 9px;
+.stat strong{
+ display:block;
+ font-size:19px;
+ color:#123b52;
 }
-
-.legend-item {
-    display: flex;
-    align-items: center;
-    gap: 9px;
-    font-size: 13px;
-    cursor: pointer;
-    padding: 5px;
-    border-radius: 5px;
+.stat small{font-size:11px;color:#64748b}
+.layer{
+ display:flex;
+ gap:9px;
+ align-items:flex-start;
+ padding:9px 5px;
+ border-bottom:1px solid #edf0f2;
+ font-size:12px;
+ cursor:pointer;
 }
-
-.legend-item:hover {
-    background: #edf5f9;
+.layer input{margin-top:2px}
+button{
+ border:0;
+ padding:10px;
+ border-radius:6px;
+ cursor:pointer;
+ font-weight:bold;
+ font-size:12px;
 }
-
-.color-box {
-    width: 17px;
-    height: 17px;
-    border: 1px solid #555;
-    border-radius: 3px;
-    flex-shrink: 0;
+.primary{
+ background:#12638a;
+ color:white;
+ width:100%;
+ margin:5px 0;
 }
-
-#map {
-    flex: 1;
-    height: 100%;
-    background: #e5edf1;
+.green{
+ background:#16834a;
+ color:white;
+ width:100%;
+ margin:5px 0;
 }
-
-.status {
-    font-size: 12px;
-    color: #475569;
-    line-height: 1.6;
-    margin-bottom: 12px;
+.dark{
+ background:#334155;
+ color:white;
+ width:100%;
+ margin:5px 0;
 }
-
-.label-kecamatan {
-    background: transparent;
-    border: none;
-    box-shadow: none;
-    color: #172b3a;
-    font-weight: bold;
-    font-size: 11px;
-    text-shadow:
-        -1px -1px white,
-        1px 1px white,
-        1px -1px white,
-        -1px 1px white;
-    white-space: nowrap;
+.status{
+ padding:10px;
+ border-radius:7px;
+ background:#eff6ff;
+ font-size:11px;
+ line-height:1.6;
+ margin:10px 0;
+ overflow-wrap:anywhere;
 }
-
-.footer {
-    font-size: 10px;
-    color: #64748b;
-    margin-top: 20px;
-    line-height: 1.5;
+.legend-item{
+ display:flex;
+ align-items:center;
+ gap:8px;
+ margin:6px 0;
+ font-size:11px;
 }
-
-@media(max-width:700px) {
-    .container {
-        flex-direction: column;
-        height: calc(100vh - 82px);
-    }
-
-    .sidebar {
-        width: 100%;
-        height: 175px;
-        flex-shrink: 0;
-        padding: 10px 15px;
-    }
-
-    .sidebar h3 {
-        margin-bottom: 7px;
-    }
-
-    #legend {
-        display: grid;
-        grid-template-columns: repeat(2, 1fr);
-        gap: 3px;
-    }
-
-    #map {
-        min-height: 250px;
-    }
+.swatch{
+ width:15px;
+ height:15px;
+ border:1px solid #777;
+ border-radius:3px;
+}
+.note{
+ font-size:10px;
+ line-height:1.6;
+ color:#64748b;
+}
+hr{
+ border:0;
+ border-top:1px solid #e2e8f0;
+ margin:14px 0;
+}
+.map-label{
+ background:transparent;
+ border:0;
+ box-shadow:none;
+ font-weight:bold;
+ color:#172b3a;
+ font-size:10px;
+ text-shadow:
+ -1px -1px white,
+ 1px 1px white,
+ 1px -1px white,
+ -1px 1px white;
+}
+#message{
+ font-size:11px;
+ color:#475569;
+ margin:8px 0;
+}
+@media(max-width:700px){
+ .app{flex-direction:column;height:calc(100vh - 75px)}
+ .sidebar{
+  width:100%;
+  min-width:0;
+  height:245px;
+  flex-shrink:0;
+ }
+ #map{min-height:250px}
 }
 </style>
 </head>
 
 <body>
 
-<div class="header">
-    <h2>PETA ADMINISTRASI KABUPATEN PURWAKARTA</h2>
-    <p>Provinsi Jawa Barat | Peta Batas Wilayah Kecamatan</p>
-</div>
+<header>
+ <h2>PETA TEMATIK KABUPATEN PURWAKARTA</h2>
+ <p>Administrasi • Kependudukan • RTH • Bangunan Existing</p>
+</header>
 
-<div class="container">
+<div class="app">
 
-    <div class="sidebar">
+<aside class="sidebar">
 
-        <h3>Informasi Peta</h3>
+ <div class="section">
+  <h3>INFORMASI WILAYAH</h3>
+  <div class="stats">
+   <div class="stat">
+    <strong>17</strong>
+    <small>Kecamatan</small>
+   </div>
+   <div class="stat">
+    <strong>1,06 Jt</strong>
+    <small>Penduduk 2024</small>
+   </div>
+  </div>
+ </div>
 
-        <div class="info">
-            <b>Kabupaten:</b> Purwakarta<br>
-            <b>Provinsi:</b> Jawa Barat<br>
-            <b>Jumlah Kecamatan:</b> 17
-        </div>
+ <hr>
 
-        <div id="status" class="status">
-            Memuat data batas administrasi...
-        </div>
+ <div class="section">
+  <h3>MENU LAYER PETA</h3>
 
-        <h3>Legenda Kecamatan</h3>
+  <label class="layer">
+   <input type="checkbox" id="adminToggle" checked>
+   <span>Batas administrasi kecamatan</span>
+  </label>
 
-        <div id="legend"></div>
+  <label class="layer">
+   <input type="checkbox" id="densityToggle">
+   <span>Kepadatan penduduk</span>
+  </label>
 
-        <div class="footer">
-            Sumber geometri: BIG melalui layanan wilayah-id.<br>
-            Peta dasar: OpenStreetMap.<br>
-            Peta untuk visualisasi dan informasi geografis.
-        </div>
+  <label class="layer">
+   <input type="checkbox" id="rthToggle">
+   <span>Sebaran RTH dan ruang hijau</span>
+  </label>
 
-    </div>
+  <label class="layer">
+   <input type="checkbox" id="buildingToggle">
+   <span>Bangunan existing</span>
+  </label>
+ </div>
 
-    <div id="map"></div>
+ <hr>
+
+ <div class="section">
+  <h3>DATA SPASIAL</h3>
+  <button class="primary" id="loadRTH">
+   MUAT DATA RTH AREA TAMPILAN
+  </button>
+
+  <button class="green" id="loadBuildings">
+   MUAT BANGUNAN AREA TAMPILAN
+  </button>
+
+  <button class="dark" id="resetMap">
+   RESET TAMPILAN PETA
+  </button>
+
+  <div id="status" class="status">
+   Menunggu pemuatan data administrasi...
+  </div>
+
+  <div id="message"></div>
+ </div>
+
+ <hr>
+
+ <div class="section">
+  <h3>LEGENDA KEPADATAN</h3>
+  <div class="legend-item">
+   <span class="swatch" style="background:#ffffcc"></span>
+   Sangat rendah: di bawah 500
+  </div>
+  <div class="legend-item">
+   <span class="swatch" style="background:#a1dab4"></span>
+   Rendah: 500–999
+  </div>
+  <div class="legend-item">
+   <span class="swatch" style="background:#41b6c4"></span>
+   Sedang: 1.000–1.499
+  </div>
+  <div class="legend-item">
+   <span class="swatch" style="background:#2c7fb8"></span>
+   Tinggi: 1.500–2.999
+  </div>
+  <div class="legend-item">
+   <span class="swatch" style="background:#253494"></span>
+   Sangat tinggi: 3.000+
+  </div>
+  <small class="note">Satuan: jiwa/km². Data DKB Semester II 2024.</small>
+ </div>
+
+ <hr>
+
+ <div class="section">
+  <h3>LEGENDA OBJEK</h3>
+  <div class="legend-item">
+   <span class="swatch" style="background:#d97706"></span>
+   Bangunan existing
+  </div>
+  <div class="legend-item">
+   <span class="swatch" style="background:#16a34a"></span>
+   Ruang hijau terpetakan
+  </div>
+ </div>
+
+ <hr>
+
+ <div class="section">
+  <h3>PERATURAN BANGUNAN</h3>
+  <div class="note">
+   <b>UU 28 Tahun 2002</b><br>
+   Bangunan Gedung beserta perubahannya.<br><br>
+
+   <b>PP 16 Tahun 2021</b><br>
+   Peraturan Pelaksanaan UU Bangunan Gedung.<br><br>
+
+   <b>UU 26 Tahun 2007</b><br>
+   Penataan Ruang beserta perubahannya.<br><br>
+
+   <b>Permen ATR/BPN 14 Tahun 2022</b><br>
+   Penyediaan dan pemanfaatan Ruang Terbuka Hijau.
+  </div>
+ </div>
+
+ <hr>
+
+ <div class="note">
+  Sumber geometri administrasi: BIG melalui wilayah-id.<br>
+  Bangunan dan ruang hijau: OpenStreetMap.<br>
+  Peta dasar: OpenStreetMap.<br>
+  Data penduduk: Disdukcapil Purwakarta 2024.
+ </div>
+
+</aside>
+
+<div id="map"></div>
 
 </div>
 
@@ -201,323 +318,737 @@ body {
 
 <script>
 
-// =====================================
-// 1. PENGATURAN PETA
-// =====================================
+// ========================================
+// 1. INISIALISASI PETA
+// ========================================
 
-const map = L.map('map', {
-    zoomControl: true
-}).setView([-6.556, 107.445], 10);
+const map = L.map("map", {
+ zoomControl:true
+}).setView([-6.556,107.445],10);
 
 L.tileLayer(
-    'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',
-    {
-        maxZoom: 19,
-        attribution: '&copy; OpenStreetMap'
-    }
+ "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
+ {
+  maxZoom:19,
+  attribution:"© OpenStreetMap contributors"
+ }
 ).addTo(map);
 
 
-// =====================================
-// 2. DAFTAR KECAMATAN
-// =====================================
+// ========================================
+// 2. DATA KECAMATAN DAN KEPENDUDUKAN
+// ========================================
 
-const kecamatan = [
-    "Babakancikao",
-    "Bojong",
-    "Bungursari",
-    "Campaka",
-    "Cibatu",
-    "Darangdan",
-    "Jatiluhur",
-    "Kiarapedes",
-    "Maniis",
-    "Pasawahan",
-    "Plered",
-    "Pondoksalam",
-    "Purwakarta",
-    "Sukasari",
-    "Sukatani",
-    "Tegalwaru",
-    "Wanayasa"
+// Sumber: DKB Semester II 2024
+// Disdukcapil Kabupaten Purwakarta
+
+const population = {
+ "purwakarta":{pop:187367,density:7546,area:24.83},
+ "campaka":{pop:54338,density:1246,area:43.60},
+ "jatiluhur":{pop:78155,density:1300,area:60.11},
+ "plered":{pop:89278,density:2836,area:31.48},
+ "sukatani":{pop:84121,density:881,area:95.43},
+ "darangdan":{pop:75890,density:1126,area:67.39},
+ "maniis":{pop:39366,density:549,area:71.64},
+ "tegalwaru":{pop:57543,density:786,area:73.23},
+ "wanayasa":{pop:45711,density:808,area:56.55},
+ "pasawahan":{pop:51793,density:1401,area:36.96},
+ "bojong":{pop:56698,density:825,area:68.69},
+ "babakancikao":{pop:63581,density:1500,area:42.40},
+ "bungursari":{pop:64585,density:1143,area:56.50},
+ "cibatu":{pop:33727,density:617,area:54.66},
+ "sukasari":{pop:18806,density:204,area:92.01},
+ "pondoksalam":{pop:32894,density:746,area:44.08},
+ "kiarapedes":{pop:30079,density:577,area:52.16}
+};
+
+const names = [
+ "Babakancikao","Bojong","Bungursari",
+ "Campaka","Cibatu","Darangdan",
+ "Jatiluhur","Kiarapedes","Maniis",
+ "Pasawahan","Plered","Pondoksalam",
+ "Purwakarta","Sukasari","Sukatani",
+ "Tegalwaru","Wanayasa"
 ];
 
 const colors = [
-    "#f4a261", "#90be6d", "#577590",
-    "#f94144", "#43aa8b", "#f9c74f",
-    "#9b5de5", "#00b4d8", "#f9844a",
-    "#80b918", "#4895ef", "#e76f51",
-    "#c77dff", "#52b788", "#ffafcc",
-    "#6c757d", "#ffd166"
+ "#f4a261","#90be6d","#577590",
+ "#f94144","#43aa8b","#f9c74f",
+ "#9b5de5","#00b4d8","#f9844a",
+ "#80b918","#4895ef","#e76f51",
+ "#c77dff","#52b788","#ffafcc",
+ "#6c757d","#ffd166"
 ];
 
-const normalize = value =>
-    String(value || "")
-    .toLowerCase()
-    .replace(/[^a-z0-9]/g, "");
+function norm(s){
+ return String(s || "")
+ .toLowerCase()
+ .replace(/[^a-z0-9]/g,"");
+}
 
-function getName(properties) {
-    const fields = [
-        "name",
-        "nama",
-        "NAMOBJ",
-        "namobj",
-        "nama_kecamatan",
-        "district_name",
-        "WADMKC",
-        "wadmkc",
-        "NAMKEC",
-        "namkec"
-    ];
+function getName(p){
+ const fields=[
+  "name","nama","NAMOBJ","namobj",
+  "nama_kecamatan","district_name",
+  "WADMKC","wadmkc","NAMKEC","namkec"
+ ];
+ for(const f of fields){
+  if(p && p[f]) return p[f];
+ }
+ return "";
+}
 
-    for (const field of fields) {
-        if (properties[field]) {
-            return properties[field];
-        }
-    }
+function getPopulation(name){
+ return population[norm(name)] || null;
+}
 
-    return "";
+function formatNumber(n){
+ return Number(n).toLocaleString("id-ID");
 }
 
 
-// =====================================
-// 3. MEMBACA FORMAT GEOJSON API
-// =====================================
+// ========================================
+// 3. WARNA KEPADATAN
+// ========================================
 
-function getFeatures(json) {
+function densityColor(d){
 
-    if (json.type === "FeatureCollection") {
-        return json.features || [];
-    }
+ if(d < 500) return "#ffffcc";
+ if(d < 1000) return "#a1dab4";
+ if(d < 1500) return "#41b6c4";
+ if(d < 3000) return "#2c7fb8";
+ return "#253494";
+}
 
-    if (json.data) {
-        if (json.data.type === "FeatureCollection") {
-            return json.data.features || [];
-        }
+function baseColor(name){
+ const i=names.findIndex(
+  n=>norm(n)===norm(name)
+ );
+ return colors[i<0?0:i];
+}
 
-        if (Array.isArray(json.data)) {
-            return json.data
-                .map(item => {
-                    if (item.type === "Feature") return item;
+let densityMode=false;
+let adminVisible=true;
 
-                    if (item.geometry) {
-                        return {
-                            type: "Feature",
-                            geometry: item.geometry,
-                            properties: item.properties || item
-                        };
-                    }
+let districtLayer=null;
+let outerLayer=null;
 
-                    return null;
-                })
-                .filter(Boolean);
-        }
+let buildingLayer=L.geoJSON(null);
+let rthLayer=L.geoJSON(null);
 
-        if (json.data.features) {
-            return json.data.features;
-        }
-    }
+let districtFeatures=[];
 
-    if (Array.isArray(json.features)) {
-        return json.features;
-    }
 
-    return [];
+// ========================================
+// 4. GAYA KECAMATAN
+// ========================================
+
+function districtStyle(feature){
+
+ const name=getName(feature.properties);
+ const data=getPopulation(name);
+
+ return {
+  color:"#263746",
+  weight:1.4,
+  opacity:1,
+  fillColor:densityMode && data
+   ? densityColor(data.density)
+   : baseColor(name),
+  fillOpacity:0.58
+ };
+}
+
+function updateDistrictStyle(){
+ if(districtLayer){
+  districtLayer.setStyle(districtStyle);
+ }
 }
 
 
-// =====================================
-// 4. WARNA DAN POPUP
-// =====================================
+// ========================================
+// 5. POPUP KECAMATAN
+// ========================================
 
-function getColor(name) {
-    const index = kecamatan.findIndex(
-        item => normalize(item) === normalize(name)
-    );
+function popupHTML(name){
 
-    return colors[index >= 0 ? index : 0];
+ const d=getPopulation(name);
+
+ if(!d){
+  return "<b>Kecamatan "+name+"</b><br>Data penduduk belum tersedia.";
+ }
+
+ return `
+ <div style="min-width:190px">
+ <b>Kecamatan ${name}</b>
+ <hr>
+ Jumlah penduduk: <b>${formatNumber(d.pop)} jiwa</b><br>
+ Kepadatan: <b>${formatNumber(d.density)} jiwa/km²</b><br>
+ Luas referensi: ${d.area} km²
+ <hr>
+ Kabupaten Purwakarta<br>
+ Jawa Barat
+ </div>
+ `;
 }
 
-function styleFeature(feature) {
 
-    const name = getName(feature.properties);
+// ========================================
+// 6. FORMAT DATA GEOJSON
+// ========================================
 
-    return {
-        color: "#263746",
-        weight: 1.5,
-        opacity: 1,
-        fillColor: getColor(name),
-        fillOpacity: 0.58
-    };
+function extractFeatures(json){
+
+ if(json.type==="FeatureCollection"){
+  return json.features || [];
+ }
+
+ if(json.type==="Feature"){
+  return [json];
+ }
+
+ if(json.data){
+
+  if(json.data.type==="FeatureCollection"){
+   return json.data.features || [];
+  }
+
+  if(json.data.type==="Feature"){
+   return [json.data];
+  }
+
+  if(Array.isArray(json.data)){
+   return json.data.map(x=>{
+    if(x.type==="Feature") return x;
+
+    if(x.geometry){
+     return {
+      type:"Feature",
+      geometry:x.geometry,
+      properties:x.properties || x
+     };
+    }
+    return null;
+   }).filter(Boolean);
+  }
+
+  if(json.data.features){
+   return json.data.features;
+  }
+ }
+
+ if(Array.isArray(json.features)){
+  return json.features;
+ }
+
+ return [];
 }
 
 
-// =====================================
-// 5. MEMBUAT LEGENDA
-// =====================================
+// ========================================
+// 7. MEMUAT BATAS KECAMATAN
+// ========================================
 
-const legend = document.getElementById("legend");
+async function loadDistricts(){
 
-kecamatan.forEach((name, index) => {
+ const status=document.getElementById("status");
 
-    const item = document.createElement("div");
-    item.className = "legend-item";
+ status.textContent="Memuat GeoJSON batas kecamatan...";
 
-    const color = document.createElement("span");
-    color.className = "color-box";
-    color.style.background = colors[index];
+ try{
 
-    const text = document.createElement("span");
-    text.textContent = name;
+  const url=
+  "https://wilayah-id-api.dhanypedia.com/api/v1/boundaries/districts?regency_code=3214&geometry=true";
 
-    item.appendChild(color);
-    item.appendChild(text);
+  const res=await fetch(url);
 
-    legend.appendChild(item);
+  if(!res.ok){
+   throw new Error("HTTP "+res.status);
+  }
+
+  const json=await res.json();
+
+  const features=extractFeatures(json);
+
+  districtFeatures=features.filter(f=>
+   names.some(n=>norm(n)===norm(getName(f.properties)))
+  );
+
+  const found=districtFeatures.map(f=>
+   norm(getName(f.properties))
+  );
+
+  const missing=names.filter(n=>
+   !found.includes(norm(n))
+  );
+
+  if(missing.length || districtFeatures.length!==17){
+   throw new Error(
+    "Data kecamatan belum lengkap. Ditemukan "+
+    districtFeatures.length+"/17. Kurang: "+
+    missing.join(", ")
+   );
+  }
+
+  districtLayer=L.geoJSON(
+   {
+    type:"FeatureCollection",
+    features:districtFeatures
+   },
+   {
+    style:districtStyle,
+
+    onEachFeature:(feature,layer)=>{
+
+     const name=getName(feature.properties);
+
+     layer.bindPopup(popupHTML(name));
+
+     layer.bindTooltip(name,{
+      permanent:true,
+      direction:"center",
+      className:"map-label"
+     });
+
+     layer.on({
+      mouseover:e=>{
+       e.target.setStyle({
+        weight:3,
+        color:"#111",
+        fillOpacity:.85
+       });
+      },
+      mouseout:e=>{
+       districtLayer.resetStyle(e.target);
+      }
+     });
+
+    }
+   }
+  );
+
+  districtLayer.addTo(map);
+
+  map.fitBounds(districtLayer.getBounds(),{
+   padding:[20,20]
+  });
+
+  status.innerHTML=
+   "<b style='color:green'>Administrasi berhasil dimuat.</b><br>"+
+   "17 dari 17 kecamatan ditemukan.";
+
+  loadOuterBoundary();
+
+ }catch(err){
+
+  console.error(err);
+
+  status.innerHTML=
+   "<b style='color:#dc2626'>Gagal memuat administrasi.</b><br>"+
+   err.message;
+
+ }
+
+}
+
+
+// ========================================
+// 8. BATAS LUAR KABUPATEN
+// ========================================
+
+async function loadOuterBoundary(){
+
+ try{
+
+  const url=
+  "https://wilayah-id-api.dhanypedia.com/api/v1/boundaries/regencies/3214?geometry=true";
+
+  const res=await fetch(url);
+
+  if(!res.ok) throw new Error("HTTP "+res.status);
+
+  const json=await res.json();
+
+  const features=extractFeatures(json);
+
+  if(!features.length) return;
+
+  outerLayer=L.geoJSON(
+   {
+    type:"FeatureCollection",
+    features
+   },
+   {
+    style:{
+     color:"#101820",
+     weight:4,
+     opacity:1,
+     fill:false,
+     interactive:false
+    }
+   }
+  ).addTo(map);
+
+ }catch(err){
+
+  console.warn("Batas luar kabupaten:",err);
+
+  document.getElementById("message").textContent=
+   "Batas luar kabupaten belum berhasil dimuat. Batas kecamatan tetap ditampilkan.";
+
+ }
+
+}
+
+
+// ========================================
+// 9. GANTI MODE KEPADATAN
+// ========================================
+
+document.getElementById("densityToggle")
+.addEventListener("change",e=>{
+
+ densityMode=e.target.checked;
+
+ updateDistrictStyle();
 
 });
 
 
-// =====================================
-// 6. MEMUAT DATA BATAS KECAMATAN
-// =====================================
+// ========================================
+// 10. ADMINISTRASI ON/OFF
+// ========================================
 
-async function loadMap() {
+document.getElementById("adminToggle")
+.addEventListener("change",e=>{
 
-    const status = document.getElementById("status");
+ adminVisible=e.target.checked;
 
-    const base =
-    "https://wilayah-id-api.dhanypedia.com/api/v1";
+ if(!districtLayer) return;
 
-    try {
+ if(adminVisible){
+  map.addLayer(districtLayer);
+ }else{
+  map.removeLayer(districtLayer);
+ }
 
-        status.textContent =
-        "Mengambil data GeoJSON kecamatan Purwakarta...";
+ if(outerLayer){
+  if(adminVisible) map.addLayer(outerLayer);
+  else map.removeLayer(outerLayer);
+ }
 
-        const districtURL =
-        base + "/boundaries/districts?regency_code=3214&geometry=true";
+});
 
-        const response = await fetch(districtURL);
 
-        if (!response.ok) {
-            throw new Error(
-                "Server batas kecamatan memberikan HTTP " +
-                response.status
-            );
-        }
+// ========================================
+// 11. LAYER RTH DAN BANGUNAN
+// ========================================
 
-        const json = await response.json();
+function updateLayer(layer,visible){
+ if(visible){
+  if(!map.hasLayer(layer)) layer.addTo(map);
+ }else{
+  if(map.hasLayer(layer)) map.removeLayer(layer);
+ }
+}
 
-        const features = getFeatures(json);
+document.getElementById("buildingToggle")
+.addEventListener("change",e=>{
+ updateLayer(buildingLayer,e.target.checked);
+});
 
-        if (!features.length) {
-            throw new Error(
-                "Data GeoJSON tidak ditemukan dalam respons API."
-            );
-        }
+document.getElementById("rthToggle")
+.addEventListener("change",e=>{
+ updateLayer(rthLayer,e.target.checked);
+});
 
-        // Memastikan hanya kecamatan Purwakarta
-        const selected = features.filter(feature => {
 
-            const name = getName(feature.properties);
+// ========================================
+// 12. MEMUAT DATA OVERPASS
+// ========================================
 
-            return kecamatan.some(
-                item => normalize(item) === normalize(name)
-            );
+function getBBox(){
 
-        });
+ const b=map.getBounds();
 
-        const foundNames = selected.map(feature =>
-            normalize(getName(feature.properties))
-        );
+ return [
+  b.getSouth(),
+  b.getWest(),
+  b.getNorth(),
+  b.getEast()
+ ].map(n=>n.toFixed(5)).join(",");
 
-        const missing = kecamatan.filter(name =>
-            !foundNames.includes(normalize(name))
-        );
+}
 
-        if (selected.length !== 17 || missing.length) {
-            throw new Error(
-                "Data belum lengkap. Ditemukan " +
-                selected.length + " dari 17 kecamatan. " +
-                "Tidak akan menampilkan batas buatan."
-            );
-        }
+async function fetchOverpass(query){
 
-        const districtLayer = L.geoJSON(
-            {
-                type: "FeatureCollection",
-                features: selected
-            },
-            {
-                style: styleFeature,
+ const endpoints=[
+  "https://overpass-api.de/api/interpreter",
+  "https://overpass.kumi.systems/api/interpreter"
+ ];
 
-                onEachFeature: function(feature, layer) {
+ let lastError;
 
-                    const name = getName(feature.properties);
+ for(const endpoint of endpoints){
 
-                    layer.bindPopup(
-                        "<b>Kecamatan " + name + "</b><br>" +
-                        "Kabupaten Purwakarta<br>" +
-                        "Provinsi Jawa Barat"
-                    );
+  try{
 
-                    layer.bindTooltip(
-                        name,
-                        {
-                            permanent: true,
-                            direction: "center",
-                            className: "label-kecamatan"
-                        }
-                    );
+   const response=await fetch(endpoint,{
+    method:"POST",
+    headers:{
+     "Content-Type":
+     "application/x-www-form-urlencoded;charset=UTF-8"
+    },
+    body:"data="+encodeURIComponent(query)
+   });
 
-                    layer.on({
-                        mouseover: function(e) {
-                            e.target.setStyle({
-                                weight: 3,
-                                color: "#111827",
-                                fillOpacity: 0.85
-                            });
-                        },
+   if(!response.ok){
+    throw new Error("HTTP "+response.status);
+   }
 
-                        mouseout: function(e) {
-                            districtLayer.resetStyle(e.target);
-                        }
-                    });
+   return await response.json();
 
-                }
-            }
-        ).addTo(map);
+  }catch(err){
+   lastError=err;
+  }
 
-        // Zoom otomatis ke seluruh kecamatan
-        map.fitBounds(districtLayer.getBounds(), {
-            padding: [20, 20]
-        });
+ }
 
-        status.innerHTML =
-            "<b style='color:green'>Data berhasil dimuat!</b><br>" +
-            "Jumlah kecamatan: " + selected.length + " dari 17.";
-
-    } catch (error) {
-
-        console.error("Kesalahan peta:", error);
-
-        status.innerHTML =
-            "<b style='color:#dc2626'>Gagal memuat batas kecamatan.</b><br>" +
-            error.message +
-            "<br><br>Periksa koneksi internet atau layanan data GeoJSON.";
-
-    }
+ throw lastError || new Error("Overpass tidak tersedia.");
 
 }
 
 
-// =====================================
-// 7. JALANKAN PETA
-// =====================================
+// ========================================
+// 13. KONVERSI WAY KE GEOJSON
+// ========================================
 
-loadMap();
+function overpassWaysToGeoJSON(data){
+
+ const features=[];
+
+ for(const el of (data.elements || [])){
+
+  if(el.type!=="way" || !el.geometry) continue;
+
+  const coords=el.geometry.map(p=>[
+   p.lon,p.lat
+  ]);
+
+  if(coords.length<4) continue;
+
+  const first=coords[0];
+  const last=coords[coords.length-1];
+
+  if(first[0]!==last[0] || first[1]!==last[1]){
+   continue;
+  }
+
+  features.push({
+   type:"Feature",
+   properties:el.tags || {},
+   geometry:{
+    type:"Polygon",
+    coordinates:[coords]
+   }
+  });
+
+ }
+
+ return {
+  type:"FeatureCollection",
+  features
+ };
+
+}
+
+
+// ========================================
+// 14. BANGUNAN EXISTING
+// ========================================
+
+async function loadBuildings(){
+
+ const status=document.getElementById("status");
+
+ if(map.getZoom()<15){
+  alert(
+   "Perbesar peta sampai zoom 15 atau lebih sebelum memuat bangunan."
+  );
+  return;
+ }
+
+ status.textContent=
+ "Mengambil tapak bangunan pada area tampilan...";
+
+ const bbox=getBBox();
+
+ const query=`
+ [out:json][timeout:60];
+ (
+  way["building"](${bbox});
+ );
+ out geom;
+ `;
+
+ try{
+
+  const data=await fetchOverpass(query);
+
+  const geo=overpassWaysToGeoJSON(data);
+
+  if(map.hasLayer(buildingLayer)){
+   map.removeLayer(buildingLayer);
+  }
+
+  buildingLayer=L.geoJSON(geo,{
+   style:{
+    color:"#92400e",
+    weight:.5,
+    fillColor:"#d97706",
+    fillOpacity:.7
+   },
+   onEachFeature:(f,l)=>{
+    const t=f.properties;
+
+    l.bindPopup(
+     "<b>Bangunan Existing</b><br>"+
+     "Jenis: "+(t.building || "Tidak diketahui")+
+     "<br>Nama: "+(t.name || "Tidak tersedia")
+    );
+   }
+  });
+
+  if(document.getElementById("buildingToggle").checked){
+   buildingLayer.addTo(map);
+  }
+
+  status.innerHTML=
+   "<b style='color:green'>Bangunan berhasil dimuat.</b><br>"+
+   geo.features.length+
+   " poligon bangunan ditemukan pada area tampilan.";
+
+ }catch(err){
+
+  console.error(err);
+
+  status.textContent=
+   "Gagal mengambil bangunan: "+err.message;
+
+ }
+
+}
+
+
+// ========================================
+// 15. SEBARAN RTH / RUANG HIJAU
+// ========================================
+
+async function loadRTH(){
+
+ const status=document.getElementById("status");
+
+ status.textContent=
+ "Mengambil data ruang hijau pada area tampilan...";
+
+ const bbox=getBBox();
+
+ const query=`
+ [out:json][timeout:60];
+ (
+  way["leisure"~"park|garden|nature_reserve"](${bbox});
+  way["landuse"~"grass|forest|recreation_ground|village_green"](${bbox});
+  way["natural"~"wood|grassland"](${bbox});
+ );
+ out geom;
+ `;
+
+ try{
+
+  const data=await fetchOverpass(query);
+
+  const geo=overpassWaysToGeoJSON(data);
+
+  if(map.hasLayer(rthLayer)){
+   map.removeLayer(rthLayer);
+  }
+
+  rthLayer=L.geoJSON(geo,{
+   style:{
+    color:"#166534",
+    weight:1,
+    fillColor:"#16a34a",
+    fillOpacity:.55
+   },
+
+   onEachFeature:(f,l)=>{
+
+    const p=f.properties;
+
+    l.bindPopup(
+     "<b>Objek Ruang Hijau Terpetakan</b><br>"+
+     "Nama: "+(p.name || "Tidak tersedia")+
+     "<br>Jenis: "+
+     (p.leisure || p.landuse || p.natural || "Tidak diketahui")
+    );
+
+   }
+  });
+
+  if(document.getElementById("rthToggle").checked){
+   rthLayer.addTo(map);
+  }
+
+  status.innerHTML=
+   "<b style='color:green'>Data ruang hijau dimuat.</b><br>"+
+   geo.features.length+
+   " objek ditemukan pada area tampilan.";
+
+ }catch(err){
+
+  console.error(err);
+
+  status.textContent=
+   "Gagal mengambil RTH: "+err.message;
+
+ }
+
+}
+
+
+// ========================================
+// 16. TOMBOL MUAT DATA
+// ========================================
+
+document.getElementById("loadBuildings")
+.addEventListener("click",loadBuildings);
+
+document.getElementById("loadRTH")
+.addEventListener("click",loadRTH);
+
+
+// ========================================
+// 17. RESET PETA
+// ========================================
+
+document.getElementById("resetMap")
+.addEventListener("click",()=>{
+
+ if(districtLayer){
+  map.fitBounds(districtLayer.getBounds(),{
+   padding:[20,20]
+  });
+ }
+
+});
+
+
+// ========================================
+// 18. JALANKAN
+// ========================================
+
+loadDistricts();
 
 </script>
-
 </body>
 </html>
